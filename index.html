@@ -516,12 +516,8 @@
   </div>
 
   <script>
-    // =========================================================================
-    // BURAYA KENDİ WHATSAPP NUMARANI YAZ (Başında + veya 0 olmadan, 905... gibi)
-    // =========================================================================
     const WHATSAPP_NUMARA = "905462421022";
 
-    // Yedek görsel (İnternet yavaşsa veya görsel yüklenmezse şık bir arka plan gösterir)
     const FALLBACK_SVG = (color) =>
       `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
@@ -601,4 +597,313 @@
         ingredients: [
           ["Cin", "4.5 cl (3 yemek kaşığı)"],
           ["Beyaz Monster", "15 cl (Soğuk)"],
-          ["Taze Lime
+          ["Taze Lime", "1-2 dilim"],
+          ["Buz", "Bol buz"]
+        ],
+        steps: "Buz dolu bardağa cini dök. Lime dilimini sıkıp içine bırak. Üzerini soğuk Beyaz Monster ile yavaşça tamamla ve hafifçe karıştır."
+      },
+      {
+        id: "jager-orange",
+        name: "Jäger Orange Sunset",
+        category: "jager",
+        tag: "Jägermeister • İmza",
+        taste: "Baharatlı • Narenciye • Dengeli",
+        desc: "56 bitkili Jägermeister'ın portakal suyuyla yumuşadığı, yılbaşının en popüler ikilisi.",
+        color: "#6b2d0c",
+        img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Jägermeister", "5 cl (3.5 yemek kaşığı)"],
+          ["Portakal Suyu", "12 cl (Soğuk)"],
+          ["Taze Lime / Limon", "1 dilim"],
+          ["Buz", "Bol küp buz"]
+        ],
+        steps: "Bardağı buzla doldur. Önce soğuk portakal suyunu dök, ardından Jägermeister'ı üzerine yavaşça ekleyerek şık bir katman oluştur. İçmeden önce karıştır."
+      },
+      {
+        id: "jager-fresh",
+        name: "Jäger Fresh",
+        category: "jager",
+        tag: "Jägermeister • Özel",
+        taste: "Ferah • Narenciye • Naneli",
+        desc: "Jägermeister, portakal suyu, limon ve Sprite'ın taze naneyle birleştiği hafif ve aromatik imza kokteyl.",
+        color: "#3d2c1d",
+        img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Jägermeister", "4 yemek kaşığı"],
+          ["Portakal Suyu", "3-4 yemek kaşığı"],
+          ["Taze Limon Suyu", "1.5 yemek kaşığı"],
+          ["Sprite", "Üzerini tamamlamak için"],
+          ["Taze Nane", "4-5 yaprak"]
+        ],
+        steps: "Buz dolu bardağa nane yapraklarını at. Jägermeister, portakal suyu ve limon suyunu ekleyip karıştır. Üzerini soğuk Sprite ile tamamla."
+      },
+      {
+        id: "jagerbomb",
+        name: "Jägerbomb",
+        category: "jager",
+        tag: "Jägermeister • Klasik",
+        taste: "Tatlı • Enerjik • Güçlü",
+        desc: "Geceye tempo katmak isteyenler için buz gibi Red Bull ve Jägermeister klasiği.",
+        color: "#4a1c1c",
+        img: "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Jägermeister", "4 cl (Buzluktan soğuk)"],
+          ["Red Bull", "12-15 cl (Yarım kutu)"],
+          ["Buz", "İsteğe bağlı 2-3 küp"]
+        ],
+        steps: "Bardağa soğuk Red Bull'u doldur. Soğutulmuş Jägermeister'ı shot bardağında yanına hazırla veya direkt üzerine ekleyip bekletmeden servis et."
+      },
+      {
+        id: "jager-white",
+        name: "Jäger White",
+        category: "jager",
+        tag: "Jägermeister • Enerjik",
+        taste: "Hafif Tatlı • Bitkisel • Serin",
+        desc: "Red Bull yerine Beyaz Monster ile hazırlanan, daha az şekerli ve daha ferah Jäger alternatifi.",
+        color: "#2c3539",
+        img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Jägermeister", "4.5 cl (3 yemek kaşığı)"],
+          ["Beyaz Monster", "15 cl"],
+          ["Lime", "1 dilim"],
+          ["Buz", "Bol buz"]
+        ],
+        steps: "Buz dolu bardağa Jägermeister'ı ekle, üzerine soğuk Beyaz Monster'ı dök. Bir dilim lime ile servis et."
+      },
+      {
+        id: "whiskey-highball",
+        name: "Whiskey Highball",
+        category: "viski",
+        tag: "Viski • Klasik",
+        taste: "Hafif • Kuru • Ferah",
+        desc: "Viskinin karakterini bozmadan soda ve limon kabuğuyla yumuşatan zarif Japon bar klasiği.",
+        color: "#4a3219",
+        img: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Viski", "5 cl (3.5 yemek kaşığı)"],
+          ["Sade Soda", "12-15 cl (Çok soğuk)"],
+          ["Limon Kabuğu", "1 şerit"],
+          ["Buz", "Bol iri buz"]
+        ],
+        steps: "Uzun bardağı buzla doldur ve viskiyi dök. Soğuk sodayı bardağın kenarından yavaşça ekle. Limon kabuğunu bardağın üzerinde hafifçe sıkıp içine bırak."
+      },
+      {
+        id: "citrus-whiskey",
+        name: "Citrus Whiskey",
+        category: "viski",
+        tag: "Viski • Kolay İçim",
+        taste: "Tatlı • Narenciye • Yumuşak",
+        desc: "Viski tadını yumuşatan Sprite ve taze lime ikilisiyle herkesin keyifle içebileceği bir seçim.",
+        color: "#523a18",
+        img: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Viski", "5 cl (3.5 yemek kaşığı)"],
+          ["Sprite", "15 cl"],
+          ["Taze Lime", "2 dilim"],
+          ["Buz", "Bol buz"]
+        ],
+        steps: "Buz dolu bardağa viskiyi dök, bir dilim lime sık. Üzerini Sprite ile tamamlayıp ikinci lime dilimiyle süsle."
+      },
+      {
+        id: "whiskey-orange",
+        name: "Whiskey Orange",
+        category: "viski",
+        tag: "Viski • Meyvemsi",
+        taste: "Yumuşak • Narenciye • Dengeli",
+        desc: "Viskinin odunsu notalarının taze portakal suyuyla harmanlandığı sıcak ve dengeli bir tat.",
+        color: "#6b3a10",
+        img: "https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Viski", "5 cl (3.5 yemek kaşığı)"],
+          ["Portakal Suyu", "12 cl"],
+          ["Limon", "1 ince dilim"],
+          ["Buz", "Bol buz"]
+        ],
+        steps: "Bardağı buzla doldur. Viski ve portakal suyunu ekleyip iyice karıştır. İnce bir limon dilimiyle servis et."
+      },
+      {
+        id: "irish-velvet",
+        name: "Irish Velvet",
+        category: "tatli",
+        tag: "Tatlı • Özel",
+        taste: "Kremalı • Yumuşak • Zengin",
+        desc: "Baileys'in kadifemsi kremasını viskinin karakteriyle dengeleyen lüks gece kokteyli.",
+        color: "#3e2723",
+        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Baileys", "5 cl (3.5 yemek kaşığı)"],
+          ["Viski", "2.5 cl (1.5-2 yemek kaşığı)"],
+          ["Buz", "3-4 büyük küp buz"]
+        ],
+        steps: "Kısa viski bardağına büyük buzları koy. Önce viskiyi, ardından Baileys'i ekleyip 5-10 saniye nazikçe karıştırarak soğut."
+      },
+      {
+        id: "baileys-rocks",
+        name: "Baileys On The Rocks",
+        category: "tatli",
+        tag: "Likör • Tatlı",
+        taste: "Kremalı • Çikolata & Vanilya",
+        desc: "Tatlı niyetine yudumlanacak, bol buzla soğutulmuş saf Baileys keyfi.",
+        color: "#4e342e",
+        img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Baileys", "6-7 cl (4-5 yemek kaşığı)"],
+          ["Buz", "3-4 küp buz"]
+        ],
+        steps: "Bardağa buzları yerleştir, soğuk Baileys'i üzerine dök ve hafifçe çevirerek servis et."
+      },
+      {
+        id: "klasik-raki",
+        name: "Klasik Rakı",
+        category: "diger",
+        tag: "Geleneksel • Sek / Su",
+        taste: "Anason • Klasik • Soğuk",
+        desc: "Yılbaşı sofrasının vazgeçilmezi. Tek veya duble tercihinizi sipariş notunda belirtebilirsiniz.",
+        color: "#263238",
+        img: "https://images.unsplash.com/photo-1510626176961-4b57d4fbad03?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Rakı", "Tek (4 cl) veya Duble (8 cl)"],
+          ["Soğuk Su", "İstenilen oranda"],
+          ["Buz", "Su eklendikten sonra 1-2 küp"]
+        ],
+        steps: "Önce rakıyı, ardından soğuk suyu ekle. Anasonun kristalleşmemesi için buzu en son ekle."
+      },
+      {
+        id: "virgin-mojito",
+        name: "Virgin Citrus Mojito",
+        category: "diger",
+        tag: "Alkolsüz • Mocktail",
+        taste: "Ferah • Naneli • Narenciye",
+        desc: "Alkol tercih etmeyenler için taze nane, lime, portakal suyu, Sprite ve sodalı ferah kokteyl.",
+        color: "#1b4332",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Taze Nane", "7-8 yaprak"],
+          ["Lime & Limon", "Yarım lime + 1 yemek kaşığı limon suyu"],
+          ["Portakal Suyu", "4 yemek kaşığı"],
+          ["Sprite & Soda", "Yarı yarıya tamamla"]
+        ],
+        steps: "Bardağın dibinde lime dilimleri ve naneyi hafifçe ez. Bol buz ekle, portakal suyunu dök. Üzerini yarı Sprite yarı sade soda ile tamamla."
+      }
+    ];
+
+    const grid = document.getElementById("menuGrid");
+    const filters = document.getElementById("filters");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    let activeCategory = "all";
+    let selectedDrink = null;
+    let quantity = 1;
+
+    const savedName = localStorage.getItem("nightbar_guest_name");
+    if (savedName) {
+      document.getElementById("guestName").value = savedName;
+    }
+
+    function renderMenu() {
+      const list = activeCategory === "all"
+        ? COCKTAILS
+        : COCKTAILS.filter(c => c.category === activeCategory);
+
+      grid.innerHTML = list.map(drink => `
+        <article class="card" onclick="openModal('${drink.id}')">
+          <div class="card-img-wrap">
+            <img class="card-img" src="${drink.img}" alt="${drink.name}" loading="lazy"
+                 onerror="this.onerror=null; this.src='${FALLBACK_SVG(drink.color)}';" />
+            <div class="card-overlay"></div>
+            <span class="card-tag">${drink.tag}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${drink.name}</h3>
+            <p class="card-desc">${drink.desc}</p>
+            <div class="card-footer">
+              <span class="taste">${drink.taste}</span>
+              <span class="select-pill">Tarif & Seç</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.openModal = function(id) {
+      selectedDrink = COCKTAILS.find(c => c.id === id);
+      if (!selectedDrink) return;
+
+      quantity = 1;
+      document.getElementById("qtyVal").textContent = quantity;
+      document.getElementById("guestNote").value = "";
+
+      const mImg = document.getElementById("modalImg");
+      mImg.src = selectedDrink.img;
+      mImg.onerror = () => { mImg.src = FALLBACK_SVG(selectedDrink.color); };
+
+      document.getElementById("modalTitle").textContent = selectedDrink.name;
+      document.getElementById("modalTaste").textContent = `${selectedDrink.tag}  •  ${selectedDrink.taste}`;
+      document.getElementById("modalIngredients").innerHTML = selectedDrink.ingredients
+        .map(([item, amount]) => `<li><span>${item}</span><span>${amount}</span></li>`)
+        .join("");
+      document.getElementById("modalSteps").textContent = selectedDrink.steps;
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity--;
+        document.getElementById("qtyVal").textContent = quantity;
+      }
+    });
+
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      if (quantity < 10) {
+        quantity++;
+        document.getElementById("qtyVal").textContent = quantity;
+      }
+    });
+
+    document.getElementById("waSendBtn").addEventListener("click", () => {
+      if (!selectedDrink) return;
+      const nameInput = document.getElementById("guestName").value.trim();
+      const noteInput = document.getElementById("guestNote").value.trim();
+
+      if (nameInput) {
+        localStorage.setItem("nightbar_guest_name", nameInput);
+      }
+
+      const who = nameInput ? nameInput : "Bir misafir";
+      let msg = `🥂 *Yılbaşı Bar Siparişi*\n\n`;
+      msg += `👤 *İsim:* ${who}\n`;
+      msg += `🍸 *Seçim:* ${quantity} adet *${selectedDrink.name}*\n`;
+      if (noteInput) {
+        msg += `📝 *Not:* ${noteInput}\n`;
+      }
+      msg += `\nŞimdiden afiyet olsun! ✨`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMARA}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
+
+    filters.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.cat;
+      renderMenu();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
