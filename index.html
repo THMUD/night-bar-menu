@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Bar • Yılbaşı Özel Menüsü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #12141c;
+      --surface-light: #1a1d28;
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --border: rgba(212, 175, 55, 0.22);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.08), transparent 35%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 46px 20px 28px;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.08);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #ffffff 10%, var(--gold-soft) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* Category Filter Bar */
+    .filter-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 10, 15, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 16px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), #b58d22);
+      color: #090a0f;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Menu Grid */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0e1017 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+      background: #171a24;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 10, 15, 0.92) 0%, rgba(9, 10, 15, 0.15) 55%, transparent 100%);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(9, 10, 15, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .taste {
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .select-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      background: var(--gold-dim);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: popUp 0.24s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(9, 10, 15, 0.75);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-hero {
+      height: 220px;
+      position: relative;
+      background: #171a24;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 22px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .ingredients-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .ingredients-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ingredients-list li span:last-child {
+      color: var(--gold-soft);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .recipe-steps {
+      font-size: 0.88rem;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 22px;
+    }
+
+    /* Order Form */
+    .order-box {
+      background: var(--surface-light);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 36px;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--gold-soft);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .note-input {
+      margin-bottom: 14px;
+    }
+
+    .wa-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: #6b7280;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">NEW YEAR'S EVE • 2027</div>
+    <h1>Night Bar Menu</h1>
+    <p class="subtitle">Yılbaşı gecesine özel hazırlanan imza kokteyller. İçeceğini seç, tarifini incele ve tek dokunuşla siparişini gönder.</p>
+  </header>
+
+  <div class="filter-wrap">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">Tümü</button>
+      <button class="filter-btn" data-cat="cin">Cin</button>
+      <button class="filter-btn" data-cat="jager">Jägermeister</button>
+      <button class="filter-btn" data-cat="viski">Viski</button>
+      <button class="filter-btn" data-cat="tatli">Tatlı & Kremalı</button>
+      <button class="filter-btn" data-cat="diger">Rakı & Alkolsüz</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="grid" id="menuGrid"></div>
+  </main>
+
+  <footer>
+    Night Bar • Keyifli ve Sorumlu Bir Yılbaşı Gecesi Dileriz
+  </footer>
+
+  <!-- Tarif & Sipariş Modalı -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModal" aria-label="Kapat">&times;</button>
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <div class="card-overlay"></div>
+      </div>
+      <div class="modal-content">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-sub" id="modalTaste"></div>
+
+        <div class="section-label">Malzemeler</div>
+        <ul class="ingredients-list" id="modalIngredients"></ul>
+
+        <div class="section-label">Hazırlanışı</div>
+        <div class="recipe-steps" id="modalSteps"></div>
+
+        <div class="order-box">
+          <div class="section-label" style="margin-bottom: 10px;">Siparişini Gönder</div>
+          <div class="form-row">
+            <input type="text" id="guestName" placeholder="Adınız (Örn: Taha)" />
+            <div class="qty-box">
+              <button class="qty-btn" id="qtyMinus">−</button>
+              <span class="qty-val" id="qtyVal">1</span>
+              <button class="qty-btn" id="qtyPlus">+</button>
+            </div>
+          </div>
+          <input type="text" id="guestNote" class="note-input" placeholder="Not (İsteğe bağlı: Az buzlu, duble vb.)" />
+          <button class="wa-btn" id="waSendBtn">
+            <span>WhatsApp'tan Seç & Gönder</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BURAYA KENDİ WHATSAPP NUMARANI YAZ (Başında + veya 0 olmadan, 905... gibi)
+    // =========================================================================
+    const WHATSAPP_NUMARA = "905462421022";
+
+    // Yedek görsel (İnternet yavaşsa veya görsel yüklenmezse şık bir arka plan gösterir)
+    const FALLBACK_SVG = (color) =>
+      `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#12141c"/>
+              <stop offset="100%" stop-color="${color}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#g)"/>
+          <circle cx="400" cy="250" r="90" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="2"/>
+          <text x="400" y="262" text-anchor="middle" fill="#f3e5ab" font-size="38" font-family="Georgia, serif">✦</text>
+        </svg>`
+      )}`;
+
+    const COCKTAILS = [
+      {
+        id: "gin-tonic",
+        name: "Classic Gin & Tonic",
+        category: "cin",
+        tag: "Cin • Klasik",
+        taste: "Ferah • Botanik • Dengeli",
+        desc: "Buz gibi tonik, taze lime dilimi ve aromatik cinin zamansız uyumu.",
+        color: "#1e3a3a",
+        img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Cin", "5 cl (3.5 yemek kaşığı)"],
+          ["Tonik", "12-15 cl (Bardağı dolduracak kadar)"],
+          ["Taze Lime", "2 dilim"],
+          ["Buz", "Bol küp buz"]
+        ],
+        steps: "Uzun bir bardağı ağzına kadar buzla doldur. Cini ekle, ardından soğuk toniği yavaşça dök ki gazı kaçmasın. Lime dilimlerini hafifçe sıkıp bardağa bırak ve tek bir kez nazikçe karıştır."
+      },
+      {
+        id: "orange-blossom-gin",
+        name: "Orange Blossom Gin",
+        category: "cin",
+        tag: "Cin • Meyvemsi",
+        taste: "Tatlı-Ekşi • Narenciye • Yumuşak",
+        desc: "Portakal suyunun canlılığı, Sprite'ın ferahlığı ve taze nane dokunuşuyla içimi çok rahat.",
+        color: "#5c3317",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Cin", "5 cl (3.5 yemek kaşığı)"],
+          ["Portakal Suyu", "8 cl (Yaklaşık yarım çay bardağı)"],
+          ["Sprite", "Üzerini tamamlamak için"],
+          ["Taze Nane & Limon", "4-5 yaprak nane + 1 dilim limon"]
+        ],
+        steps: "Nane yapraklarını elinde hafifçe vurarak aromasını çıkar ve buz dolu bardağa at. Cin ve portakal suyunu ekleyip karıştır. Üzerini Sprite ile tamamla, limon dilimiyle süsle."
+      },
+      {
+        id: "garden-gin-fizz",
+        name: "Garden Gin Fizz",
+        category: "cin",
+        tag: "Cin • Ferah",
+        taste: "Hafif • Naneli • Limonlu",
+        desc: "Ağır alkol tadı istemeyenler için Sprite, taze limon ve ezilmiş naneyle serinletici bir karışım.",
+        color: "#1b4332",
+        img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Cin", "4.5 cl (3 yemek kaşığı)"],
+          ["Taze Limon Suyu", "1.5 yemek kaşığı"],
+          ["Sprite", "15 cl"],
+          ["Taze Nane", "6-7 yaprak"]
+        ],
+        steps: "Bardağın dibinde nane ve limon suyunu kaşık arkasıyla hafifçe ez. Bol buz ekle, cini dök ve üzerini buz gibi Sprite ile tamamlayıp karıştır."
+      },
+      {
+        id: "white-storm-gin",
+        name: "White Storm Gin",
+        category: "cin",
+        tag: "Cin • Enerjik",
+        taste: "Narenciye • Canlandırıcı • Modern",
+        desc: "Beyaz Monster'ın hafif narenciye notalarıyla cinin enerjik ve modern buluşması.",
+        color: "#2b3a4a",
+        img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80",
+        ingredients: [
+          ["Cin", "4.5 cl (3 yemek kaşığı)"],
+          ["Beyaz Monster", "15 cl (Soğuk)"],
+          ["Taze Lime
